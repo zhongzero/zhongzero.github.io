@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Ma Shan Zheng Local";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/name-cn.woff2") format("woff2");
+}
+
 :root {
   --bg-canvas: #f4f6fb;
   --bg-mesh-1: rgba(79, 70, 229, 0.065);
@@ -30,9 +38,10 @@
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.025), 0 8px 28px -6px rgba(15, 23, 42, 0.048);
   --shadow-hover: 0 10px 28px -8px rgba(59, 60, 214, 0.13), 0 2px 6px rgba(15, 23, 42, 0.04);
   --shadow-nav: 0 4px 22px -4px rgba(15, 23, 42, 0.06);
+  --font-comic: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive, sans-serif;
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif-cn: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-serif-cn: "Ma Shan Zheng Local", "Ma Shan Zheng", "ZCOOL XiaoWei", "STKaiti", "KaiTi", cursive, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
@@ -158,22 +167,23 @@ a:focus-visible {
 
 .profile-name {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-family: var(--font-comic);
+  font-size: 1.58rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
   color: var(--text-strong);
 }
 
 .profile-name-cn {
   display: inline-block;
-  margin-left: 6px;
+  margin-left: 7px;
   font-family: var(--font-serif-cn);
-  font-size: 1.08rem;
-  font-weight: 600;
+  font-size: 1.34rem;
+  font-weight: 400;
   color: var(--text-muted);
   letter-spacing: 0.04em;
+  vertical-align: -1px;
 }
 
 .role-pill {
@@ -420,9 +430,9 @@ a.contact-row:hover {
   padding: 6px 15px;
   border-radius: 999px;
   color: var(--text-muted);
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 650;
+  font-family: var(--font-comic);
+  font-size: 0.9rem;
+  font-weight: 700;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
@@ -495,23 +505,21 @@ a.contact-row:hover {
 .overline-title {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-comic);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--accent-ink);
 }
 
 .overline-title::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  content: "✦";
+  font-size: 1.02rem;
+  line-height: 1;
+  color: var(--accent);
 }
 
 /* About Section */
@@ -520,6 +528,14 @@ a.contact-row:hover {
   font-size: 1.01rem;
   line-height: 1.74;
   color: var(--text-strong);
+}
+
+.inline-cn {
+  font-family: var(--font-serif-cn);
+  font-size: 1.18em;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
 }
 
 .bio-body {
@@ -1121,9 +1137,14 @@ a.contact-row:hover {
 }
 
 .award-title {
-  font-size: 0.91rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 800;
   color: var(--text-strong);
+}
+
+.award-title strong {
+  font-weight: 800;
 }
 
 .award-sub {
