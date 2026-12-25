@@ -82,6 +82,53 @@
     });
   }
 
+  // Bi-directional sticky tracking for left profile card on shorter viewports
+  const profileCard = document.querySelector(".profile-card");
+  let lastCardScrollY = Math.max(0, window.scrollY);
+  let stickyTop = window.innerHeight <= 850 ? 16 : 24;
+
+  const syncProfileSticky = (resetToBounds = false) => {
+    if (!profileCard) return;
+    if (window.innerWidth <= 960) {
+      profileCard.style.top = "";
+      lastCardScrollY = Math.max(0, window.scrollY);
+      return;
+    }
+
+    const vh = window.innerHeight;
+    const margin = vh <= 850 ? 16 : 24;
+    const cardH = profileCard.offsetHeight;
+    const y = Math.max(0, window.scrollY);
+    const delta = y - lastCardScrollY;
+    lastCardScrollY = y;
+
+    if (cardH + margin * 2 <= vh) {
+      stickyTop = margin;
+      profileCard.style.top = `${margin}px`;
+      return;
+    }
+
+    const minTop = vh - cardH - margin;
+    const maxTop = margin;
+
+    if (y <= 4) {
+      stickyTop = maxTop;
+    } else if (resetToBounds) {
+      stickyTop = Math.min(maxTop, Math.max(minTop, stickyTop));
+    } else {
+      stickyTop = Math.min(maxTop, Math.max(minTop, stickyTop - delta));
+    }
+
+    profileCard.style.top = `${stickyTop}px`;
+  };
+
+  if (profileCard) {
+    window.addEventListener("resize", () => syncProfileSticky(true), { passive: true });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => syncProfileSticky(true)).observe(profileCard);
+    }
+  }
+
   // Scroll-spy for top nav pills & Back-to-top visibility
   const navLinks = Array.from(document.querySelectorAll(".nav-pill[href^='#']"));
   const sections = navLinks
@@ -104,6 +151,7 @@
   });
 
   const onScroll = () => {
+    syncProfileSticky(false);
     const y = window.scrollY;
     if (backTop) {
       backTop.classList.toggle("is-visible", y > 320);
